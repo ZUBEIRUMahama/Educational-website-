@@ -1,0 +1,38 @@
+// ============================================
+// FILE 1: database.js - DATABASE - ONE FILE
+// All tables inside this ONE file
+// ============================================
+const mongoose = require('mongoose');
+
+// ===== DATABASE ADDRESS - Change only here =====
+const DATABASE_URL =mahamazubeiru6_db_user "PASTE-YOUR-DATABASE-ADDRESS-HERE";
+
+// ===== CONNECT =====
+function connectDB(){
+  mongoose.connect(DATABASE_URL)
+    .then(() => console.log("Database connected"))
+    .catch(() => console.log("Database not connected yet - check DATABASE_URL"));
+}
+
+// ===== TABLE 1: Course =====
+const Course = mongoose.model("Course", new mongoose.Schema({
+  title: String, level: String, subject: String, description: String,
+  price: Number, video: String, pdf: String, image: String,
+  date: { type: Date, default: Date.now }
+}));
+
+// ===== TABLE 2: Student =====
+const Student = mongoose.model("Student", new mongoose.Schema({
+  firstName: String, lastName: String, nickname: String,
+  email: String, password: String, course: String,
+  date: { type: Date, default: Date.now }
+}));
+
+// ===== TABLE 3: Payment =====
+const Payment = mongoose.model("Payment", new mongoose.Schema({
+  studentName: String, email: String, course: String, courseId: String,
+  amount: Number, status: String,
+  date: { type: Date, default: Date.now }
+}));
+
+module.exports = { connectDB, Course, Student, Payment };
